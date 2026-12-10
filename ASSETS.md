@@ -17,6 +17,7 @@ sound synthesised by the script). No generated or third-party mockups are presen
 | `assets/shots/close-mixer.webp`     | `--showcase mixer`, cropped to the channel strips           |
 | `assets/shots/close-export.webp`    | `--showcase export`, cropped to the export dialog           |
 | `assets/fonts/Inter-*.woff2`       | `crates/dstudio-app/ui/fonts/Inter-*.ttf`, subset to Latin   |
+| `assets/night-drive.mp3`           | Chorus (bars 12–20) of "Night Drive", rendered offline by `dstudio-engine` (`render_project`) and encoded to 160 kbps MP3 |
 
 ## Regenerating
 
@@ -44,6 +45,13 @@ magick /tmp/mixer-crop.png -crop 1220x752+0+800 +repage /tmp/mixer-close.png
 cwebp -q 80 -m 6 -sharp_yuv /tmp/mixer-close.png -o assets/shots/close-mixer.webp
 cwebp -q 84 -m 6 -sharp_yuv -resize 1440 0 /tmp/arrange-crop.png -o assets/shots/song-1440.webp
 cwebp -q 72 -m 6 -sharp_yuv /tmp/arrange-crop.png -o assets/shots/song-2880.webp
+```
+
+The demo track (`assets/night-drive.mp3`) is rendered offline from the same "Night Drive" project:
+
+```sh
+cargo run --release -p dstudio-engine --example render_project -- "/tmp/Night Drive" /tmp/night-drive.wav 12 8
+lame -b 160 --add-id3v2 --tt "Night Drive (Device DAW demo)" --ta "Device DAW" /tmp/night-drive.wav assets/night-drive.mp3
 ```
 
 Fonts are subset with fontTools (`pip install fonttools brotli`):
